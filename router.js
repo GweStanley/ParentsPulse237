@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -9,6 +10,8 @@ import {
 import Home from "./pages/public/Home";
 import About from "./pages/public/About";
 import Lessons from "./pages/public/Lessons";
+import LessonCategory from "./pages/public/LessonCategory";
+import LessonQuizzes from "./pages/public/LessonQuizzes";
 import Contact from "./pages/public/Contact";
 import Register from "./pages/public/Register";
 
@@ -89,6 +92,8 @@ function Router() {
     Routes,
     null,
 
+    // PUBLIC ROUTES
+
     React.createElement(Route, {
       path: "/",
       element: React.createElement(Home)
@@ -105,6 +110,16 @@ function Router() {
     }),
 
     React.createElement(Route, {
+      path: "/lessons/category/:category",
+      element: React.createElement(LessonCategory)
+    }),
+
+    React.createElement(Route, {
+      path: "/lessons/quizzes",
+      element: React.createElement(LessonQuizzes)
+    }),
+
+    React.createElement(Route, {
       path: "/contact",
       element: React.createElement(Contact)
     }),
@@ -114,6 +129,8 @@ function Router() {
       element: React.createElement(Register)
     }),
 
+    // PARENT ROUTES
+
     React.createElement(Route, {
       path: "/parent",
       element: React.createElement(
@@ -121,9 +138,7 @@ function Router() {
         {
           roles: ["parent"]
         },
-        React.createElement(
-          ParentDashboard
-        )
+        React.createElement(ParentDashboard)
       )
     }),
 
@@ -134,11 +149,11 @@ function Router() {
         {
           roles: ["parent"]
         },
-        React.createElement(
-          LessonViewer
-        )
+        React.createElement(LessonViewer)
       )
     }),
+
+    // FACILITATOR ROUTE
 
     React.createElement(Route, {
       path: "/facilitator",
@@ -147,12 +162,16 @@ function Router() {
       )
     }),
 
+    // ADMIN ROUTE
+
     React.createElement(Route, {
       path: "/admin",
       element: React.createElement(
         AdminDashboard
       )
     }),
+
+    // FALLBACK ROUTE
 
     React.createElement(Route, {
       path: "*",
