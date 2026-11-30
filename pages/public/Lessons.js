@@ -200,16 +200,7 @@ function Lessons() {
               React.createElement(ArrowRight, { size: 17 })
             ),
 
-            React.createElement(
-              "button",
-              {
-                type: "button",
-                className: "pp-secondary-btn",
-                onClick: () => setShowChat(!showChat)
-              },
-              React.createElement(MessageCircle, { size: 18 }),
-              t.chatButton
-            )
+            
           )
         ),
 
