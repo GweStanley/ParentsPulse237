@@ -22,8 +22,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import "./Lessons.css";
 
 // Replace this with your actual external chatbot URL.
-const CHATBOT_URL = "https://YOUR-CHATBOT-URL.com";
-
+const CHATBOT_URL = "https://gwe1virtually247.com/agent?site=parentpulse237";
 function Lessons() {
   const { language } = useLanguage();
   const [search, setSearch] = useState("");
